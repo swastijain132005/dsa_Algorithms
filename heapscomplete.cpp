@@ -74,32 +74,6 @@ Remove last node
 Heapify from root
 
 
-
-void heapifyDown(int index){
-
-    int n=arr.size();
-
-    while(true){
-
-        int largest=index;
-
-        int left=2*index+1;
-        int right=2*index+2;
-
-        if(left<n && arr[left]>arr[largest])
-            largest=left;
-
-        if(right<n && arr[right]>arr[largest])
-            largest=right;
-
-        if(largest==index)
-            break;
-
-        swap(arr[index],arr[largest]);
-        index=largest;
-    }
-}
-
 void deleteRoot(){
 
     if(arr.empty())
@@ -110,7 +84,7 @@ void deleteRoot(){
     arr.pop_back();
 
     if(!arr.empty())
-        heapifyDown(0);
+        heapify(0);
 }
 
 
